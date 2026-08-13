@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Portea nursing funnel theme.
+
+   Palette and type were sampled from portea.com's live DOM, so these are the
+   real brand values rather than approximations: teal #00979E for accents,
+   orange #F25922 as the brand fill, warm cream #FAF7F1 sections, ink #0D2222,
+   footer #252835.
+
+   In the Care Plan codebase this lived under a `.nursing-theme` class to avoid
+   restyling that site. Here it is the whole site, so the tokens sit on :root
+   and the class is kept only as a hook the components already reference.
+   ------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --portea-teal: #00979e;
+  --portea-teal-dark: #00767c;
+  --portea-teal-soft: #e6f4f5;
+  --portea-teal-line: #cfe9ea;
+  --portea-teal-bright: #8fe0e3;
+
+  /* Brand orange is used for fills, borders and shadows. White text on
+     #f25922 is only 3.37:1, so anything carrying text uses -cta (4.91:1 with
+     white) or -ink (6.02:1 on white). */
+  --portea-orange: #f25922;
+  --portea-orange-cta: #c94214;
+  --portea-orange-ink: #b3380f;
+  --portea-orange-dark: #a8330d;
+  --portea-orange-soft: #fdefe9;
+
+  --portea-ink: #0d2222;
+  --portea-ink-soft: #4a4a4a;
+  --portea-muted: #616f6f;
+  --portea-cream: #faf7f1;
+  --portea-cream-deep: #f3ece0;
+  --portea-line: #e6ecec;
+  --portea-night: #252835;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-poppins), "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--portea-ink-soft);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--portea-teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Note: no global `a { color: inherit }` here. That rule is unlayered in the
+   Care Plan stylesheet, which outranks Tailwind's layered utilities and made
+   `text-white` silently lose on every anchor. Anchors take their colour from a
+   utility or from one of the button classes below. */
+
+/* Editorial underline under the accented half of a hero headline, matching
+   portea.com. Drawn with a gradient so it survives a line wrap. */
+.accent-underline {
+  background-image: linear-gradient(
+    to right,
+    var(--portea-orange) 0%,
+    var(--portea-orange) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 3px;
+  padding-bottom: 0.12em;
+}
+
+/* Inline links in body copy are underlined so they do not rely on colour
+   alone (WCAG 1.4.1). Buttons and footer columns are excluded. */
+p > a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease,
+    border-color 0.22s ease;
+}
+.btn-primary,
+a.btn-primary {
+  background: var(--portea-orange-cta);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(201, 66, 20, 0.75);
+}
+.btn-primary:hover,
+a.btn-primary:hover {
+  background: var(--portea-orange-ink);
+  color: #fff;
+  box-shadow: 0 14px 28px -12px rgba(179, 56, 15, 0.85);
+}
+.btn-secondary,
+a.btn-secondary {
+  border: 2px solid var(--portea-teal-dark);
+  color: var(--portea-teal-dark);
+  background: transparent;
+}
+.btn-secondary:hover,
+a.btn-secondary:hover {
+  background: var(--portea-teal-soft);
+  color: var(--portea-teal-dark);
+}
+.btn-on-dark,
+a.btn-on-dark {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+.btn-on-dark:hover,
+a.btn-on-dark:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.78);
+}
+.footer-link:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---- Icon tiles: larger, and they respond to hover or keyboard focus on the
+   card they sit in. Defined once here rather than per icon. ---- */
+.icon-tile {
+  transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.28s ease,
+    color 0.28s ease, box-shadow 0.28s ease;
+}
+.group:hover .icon-tile,
+.group:focus-within .icon-tile {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 22px -12px rgba(0, 151, 158, 0.55);
+}
+.icon-tile svg {
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.group:hover .icon-tile svg,
+.group:focus-within .icon-tile svg {
+  transform: scale(1.08);
+}
+.icon-tile .icon-fill {
+  opacity: 0.16;
+  transition: opacity 0.28s ease;
+}
+.group:hover .icon-tile .icon-fill,
+.group:focus-within .icon-tile .icon-fill {
+  opacity: 0.3;
+}
+
+.lift {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Mobile action bar sits above the iOS home indicator. */
+.nursing-sticky-cta {
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---- Scroll reveal. Content is always in the DOM so crawlers read it
+   regardless; this only softens the entrance. ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
