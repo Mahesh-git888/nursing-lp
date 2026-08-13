@@ -88,14 +88,18 @@ const content: NursingSubPageContent = {
   trust: {
     label: "Families who chose Portea",
     title: "The notes we value most are the ones we did not ask for",
+    // The first covers care starting on discharge night and the family living in
+    // another city, which are the two things this page promises.
     testimonials: [
       {
-        quote: "After my mother suffered a brain stroke, she came home on a feeding tube and catheter needing round-the-clock monitoring. Within a month the feeding tube was removed. After five months, the catheter was no longer needed. She has now fully recovered.",
-        source: "Son of a stroke patient, sent to their health manager",
+        quote:
+          "Rama looked after my father from the night of discharge. She is responsible, punctual and confident in her role as a night nurse, and at the same time compassionate and caring. She formed a good rapport with my 86 year old father. It is such a relief to have Rama around him, as I stay in a different city.",
+        source: "Family member, Kolkata · Night nursing after hospital discharge",
       },
       {
-        quote: "We were considering a rehab centre, but after seeing the care and the quick response at home, we chose to continue. The professionals are patient and genuinely understand what he needs.",
-        source: "Son of a stroke patient, home recovery",
+        quote:
+          "Sagar was very prompt in his responses, and in coordinating with the patient and attender, making everything easy. I could concentrate on my recovery without any external worries. Sangeetha was very calm, prompt in her actions and very attentive to all my needs, be it medicines or exercises. There was such a comfort level with her. I never felt she was an outsider.",
+        source: "Prabha I., Mumbai · Nursing Attendant during recovery, August 2026",
       },
     ],
     stats: [

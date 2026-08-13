@@ -87,14 +87,19 @@ const content: NursingSubPageContent = {
   trust: {
     label: "Families who chose Portea",
     title: "The notes we value most are the ones we did not ask for",
+    // The first is from the family of a dementia and Parkinson's patient. The
+    // second is from a neurophysiotherapist writing as a customer, which is the
+    // only clinician appreciation in the log.
     testimonials: [
       {
-        quote: "He handles every difficult situation that dementia brings, day after day, and the medical team kept cross-checking the care throughout. Having him there has given me genuine peace of mind about my father's daily routine.",
-        source: "Son of a dementia patient, sent to their health manager",
+        quote:
+          "We are very happy with Satya. He is polite, courteous and knows his job well. He is taking good care of my Dad. My mom suddenly fell sick yesterday. Thanks to Satya's presence, we could immediately tend to her. He goes out of his way to care for the elderly.",
+        source: "Syamala G., Bangalore · Nursing Attendant for a dementia and Parkinson's patient, July 2026",
       },
       {
-        quote: "Within a couple of weeks we saw a real improvement in their cognition and a slowing of the progression. They even began writing down how they feel, something they had never done before.",
-        source: "Son, parents in early-stage dementia, Bangalore",
+        quote:
+          "Kajal was very professional and helpful. Her efforts to help my mother-in-law recover soon were very genuine and commendable. I appreciate Kajal's help and efforts a lot. She was excellent in all her work. Thank you to Sagar for helping us connect with such professional and helpful staff.",
+        source: "Krupa B., neurophysiotherapist, Mumbai · Nursing Attendant, July 2026",
       },
     ],
     stats: [

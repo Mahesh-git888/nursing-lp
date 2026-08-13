@@ -84,9 +84,23 @@ const STATS = [
   { val: "100%", lbl: "Background-verified caregivers" },
 ];
 
+// Real appreciations from Portea's Nursing Attendant log. Attribution is first
+// name plus last initial and city: enough to read as a real person, without
+// publishing a full name from an internal record. Patient names, patient IDs
+// and phone numbers from that log are never published.
 const TESTIMONIALS = [
-  { name: "About their coordinator", role: "Family feedback", quote: "Very prompt in responses, and in coordinating with the patient and attender, making everything easy. I could concentrate on my recovery without external worries." },
-  { name: "About their attender", role: "Family feedback", quote: "Very calm, prompt in her actions, and very attentive to all my needs. There was such a comfort level with her. Never felt she was an outsider. Took very good care of me." },
+  {
+    name: "Anila D., Mumbai",
+    role: "Nursing Attendant, June 2026",
+    quote:
+      "I want to express my appreciation for the excellent coordination in assigning us attendant Akansha. The communication and updates were seamless and kept us well informed throughout. Akansha was punctual, kind, patient and provided my mother-in-law with exceptional care. We felt completely at ease knowing she was in such good hands.",
+  },
+  {
+    name: "Irum J., Mumbai",
+    role: "Nursing Attendant, July 2026",
+    quote:
+      "My family and I personally wanted to thank you for all the service given by your company. It was amazing. We have recommended other people as well. Joji, thank you for all your support. You have been a call away for us in any situation.",
+  },
 ];
 
 export const NURSING_FAQS = [

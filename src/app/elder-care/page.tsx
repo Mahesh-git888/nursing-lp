@@ -87,14 +87,21 @@ const content: NursingSubPageContent = {
   trust: {
     label: "Families who chose Portea",
     title: "The notes we value most are the ones we did not ask for",
+    // The first is direct evidence for the replacement card above, which counts
+    // for more than us asserting the same thing.
     testimonials: [
       {
-        quote: "Very prompt in responses, and in coordinating with the patient and attender, making everything easy. I could concentrate on my recovery without external worries.",
-        source: "Family feedback, Portea customer appreciation program",
+        quote:
+          "Finding a suitable replacement at short notice was proving to be quite difficult, and I was genuinely concerned about how we would manage. Your proactive approach and willingness to step in and arrange a caretaker at short notice was extremely helpful and reassuring. Ashwini was extremely caring, attentive, patient and responsible, and took genuine interest in my mother's comfort and well-being.",
+        source: "Ramkumar K.S., Mumbai · Nursing Attendant, August 2026",
       },
       {
-        quote: "We were never made to feel like it was a commercial transaction. It was truly an extension of family. We are truly grateful.",
-        source: "A note from a family we cared for",
+        // Trimmed from a longer letter. The original opens by saying the father
+        // has since passed away; that line is not reproduced here. Check with
+        // Akshita before this goes live.
+        quote:
+          "I am writing to express my deepest gratitude to Portea for the caretaker services provided to my father over the past four years. I would especially like to commend Mr. Pravin and Mr. Chetan for their unwavering dedication, kindness and professionalism. They carried out their duties with immense patience, courtesy and genuine compassion, which brought great comfort to my father and our entire family. I sincerely appreciate your prompt responsiveness and seamless communication whenever I reached out to your team.",
+        source: "Dr. Mohan D., Mumbai · Nursing Attendant, four years of care",
       },
     ],
     stats: [
