@@ -1,6 +1,20 @@
-# Nursing (NA/LTN) Landing Page — Handover
+# Nursing funnel: handover and history
 
-_Last updated: 13 Aug 2026. Everything needed to continue the /nursing landing page work in a fresh session without context loss. Read this top to bottom before making changes._
+_Last updated: 13 Aug 2026._
+
+> **This project moved out of the Care Plan codebase on 13 Aug 2026.**
+> It now lives at `portea/nursing-lp` as a standalone site with its own git repo
+> and its own Vercel project (`akshita-ganeshs-projects/nursing-lp`), destined
+> for **nursing.portea.com**.
+>
+> The nursing pages, components, API route and theme CSS were **deleted from the
+> Care_Plan repo** so the same content cannot run on two domains.
+>
+> **For how to run, configure and deploy it, read `README.md` first.** This file
+> is the history: why the funnel exists, what the webhook expects, who owns what,
+> and which decisions are still open. Paths and route names below refer to the
+> old Care Plan layout unless stated otherwise. The routes are now `/`,
+> `/elder-care`, `/dementia` and `/post-discharge`.
 
 ---
 
@@ -16,8 +30,8 @@ Key rule the whole funnel follows: **every lead goes straight to the Portea Unbo
 
 ## 2. Repo, deployment, branches
 
-- **Repo:** `C:\Users\itsfo\OneDrive\Desktop\portea\Care_Plan` (Next.js App Router, TypeScript, Tailwind v4). The site uses system fonts; the /nursing tree loads Fraunces + Poppins, scoped to itself (see section 7).
-- **Vercel project:** `care-plan` under team `akshita-ganeshs-projects`. Serves care.portea.com.
+- **Repo (current):** `portea/nursing-lp`. Was `portea/Care_Plan` (Next.js App Router, TypeScript, Tailwind v4). The site uses system fonts; the /nursing tree loads Fraunces + Poppins, scoped to itself (see section 7).
+- **Vercel project:** `nursing-lp` under team `akshita-ganeshs-projects`. The `care-plan` project still serves care.portea.com and no longer contains any nursing code.
 - **Deploy production:** `npx vercel --prod --yes` (GitHub auto-deploy is unreliable; use the CLI).
 - **Deploy preview (safe, no prod impact):** `npx vercel --yes` — prints a preview URL. Each run makes a new URL.
 - **Branch:** work is on `main`. Commit `git push origin main` separately from deploying.
