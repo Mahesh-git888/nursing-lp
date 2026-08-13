@@ -11,42 +11,66 @@ are separate properties.
 
 ## Status
 
-- Built, deployed, and reachable at the Vercel URL below.
-- **Not on nursing.portea.com yet.** The domain still needs attaching (see below).
-- **The lead form does not work yet.** `SALES_WEBHOOK_URL` is unset, so the API
-  returns 503 and tells the visitor to call instead. Fix this first (see below).
+- Built and deployed. Live at the URL below, behind Vercel's login.
+- **The lead form works.** `SALES_WEBHOOK_URL` is set and pointing at **stage**.
+- **Not on nursing.portea.com yet.** The domain still needs attaching.
 
 Vercel project: `akshita-ganeshs-projects/nursing-lp`
-Current URL: https://nursing-6zj4qfnwm-akshita-ganeshs-projects.vercel.app
+Current URL: https://nursing-6llzw12js-akshita-ganeshs-projects.vercel.app
 
 ---
 
-## Two things to finish
+## Environment variables: current state
 
-### 1. Set the webhook URL (blocks the form)
+| Environment | `SALES_WEBHOOK_URL` |
+| --- | --- |
+| Production | `https://stage.ops.portea.com/webservice/ubWebhook` |
+| Development | `https://stage.ops.portea.com/webservice/ubWebhook` |
+| Preview | **not set** |
 
-Add this in the Vercel dashboard under Project Settings, Environment Variables:
+Production points at **stage on purpose**, because no custom domain is attached
+yet, so this project's "production" is really the review environment. Nothing
+here can create a real ops lead.
 
-| Variable | Environment | Value |
-| --- | --- | --- |
-| `SALES_WEBHOOK_URL` | Preview, Development | `https://stage.ops.portea.com/webservice/ubWebhook` |
-| `SALES_WEBHOOK_URL` | Production | `https://ops.portea.com/webservice/ubWebhook` |
+### Before attaching the domain, switch it to live ops
 
-**Use the dashboard, not the CLI.** `vercel env add` silently saves an empty
-string on this setup. It was tried three times while building this project and
-saved `""` every time, which is why the variable may already exist with a blank
-value. Overwrite it in the dashboard and redeploy, since env changes only take
-effect on a new deployment.
+This is the one step that loses leads if it is missed. Real traffic hitting a
+stage webhook means the leads are never created for sales.
 
-Until Loka confirms the ops values, the site keeps sending stage-safe defaults
-for `service` and `page_uuid` (see "Open with Loka" below).
+```
+vercel env rm SALES_WEBHOOK_URL production --yes --scope akshita-ganeshs-projects
+vercel env add SALES_WEBHOOK_URL production --value "https://ops.portea.com/webservice/ubWebhook" --no-sensitive --force --yes --scope akshita-ganeshs-projects
+```
 
-### 2. Attach the domain
+Then redeploy, because environment changes only apply to new deployments.
+
+### Why Preview has no value
+
+`vercel env add ... preview` cannot be completed non-interactively: the
+all-branches form needs a confirmation prompt, and the branch-scoped form fails
+with "Project does not have a connected Git repository". Fix either by
+connecting the GitHub repo to the project (Settings, Git), after which the
+branch form works, or by adding it once in the dashboard.
+
+Until then, deploy with `--prod` rather than creating preview deployments, or
+the form will return 503.
+
+**On `vercel env add` generally:** always pass `--value`. Piping the value on
+stdin silently stores an empty string when the CLI is running non-interactively.
+Also note `--sensitive` is the default on Production and Preview, and sensitive
+values read back as empty from `vercel env pull`, so add `--no-sensitive` if you
+want to verify what you stored.
+
+---
+
+## Attach the domain
 
 In the Vercel project, add `nursing.portea.com` as a domain, then create the DNS
-record Vercel shows you at whoever hosts portea.com's DNS. Once it resolves,
-`NEXT_PUBLIC_SITE_URL` does not need setting, because the code already defaults
-to `https://nursing.portea.com` for canonicals, sitemap and schema.
+record Vercel shows you at whoever hosts portea.com's DNS. `NEXT_PUBLIC_SITE_URL`
+does not need setting, because the code already defaults to
+`https://nursing.portea.com` for canonicals, sitemap and schema.
+
+Do the webhook switch above at the same time.
 
 ---
 
