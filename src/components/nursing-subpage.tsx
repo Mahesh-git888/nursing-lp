@@ -121,16 +121,6 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
               <a href="#form" className={btnPrimary}>Get a free assessment</a>
               <a href={PHONE_HREF} className={btnSecondary}>Call {PHONE_DISPLAY}</a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
-              {hero.badges.map((b) => (
-                <div key={b.label} className="group flex items-center gap-2.5 text-sm font-medium text-[var(--portea-ink-soft)]">
-                  <span className="icon-tile flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--portea-teal-line)] bg-white text-[var(--portea-teal)]">
-                    <b.icon className="h-6 w-6" />
-                  </span>
-                  {b.label}
-                </div>
-              ))}
-            </div>
           </Reveal>
           <Reveal>
             <div className="overflow-hidden rounded-[1.6rem] border border-white bg-white p-2 shadow-[0_30px_60px_-28px_rgba(13,34,34,0.3)] sm:rounded-[1.75rem] sm:p-2.5">
@@ -140,13 +130,30 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
             </div>
           </Reveal>
         </div>
+
+        {/* Trust badges get the full page width so they sit on one line at
+            desktop instead of wrapping inside the narrow hero column. */}
+        <div className="mx-auto max-w-[1120px] px-5 pb-12 sm:px-6 sm:pb-14 lg:pb-16">
+          <Reveal>
+            <div className="grid gap-x-5 gap-y-4 border-t border-[var(--portea-teal-line)] pt-8 sm:grid-cols-3">
+              {hero.badges.map((b) => (
+                <div key={b.label} className="group flex items-center gap-3 text-[14.5px] font-medium text-[var(--portea-ink-soft)]">
+                  <span className="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--portea-teal-line)] bg-white text-[var(--portea-teal)]">
+                    <b.icon className="h-6 w-6" />
+                  </span>
+                  <span className="lg:whitespace-nowrap">{b.label}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* WHY PORTEA */}
       <section className="mx-auto max-w-[1120px] px-5 py-14 sm:px-6 sm:py-20">
         <Reveal>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">{why.label}</div>
-          <h2 className="mt-3 max-w-3xl text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">{why.title}</h2>
+          <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">{why.label}</div>
+          <h2 className="mt-3 max-w-3xl text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">{why.title}</h2>
           <p className="mt-3 max-w-2xl text-[16px] leading-7 text-[var(--portea-ink-soft)] sm:text-[17px]">{why.sub}</p>
         </Reveal>
         <div className="mt-9 grid gap-4 sm:mt-10 sm:grid-cols-2">
@@ -168,8 +175,8 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
       <section id="how" className="scroll-mt-20 bg-[var(--portea-cream)]">
         <div className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
           <Reveal>
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">How it works</div>
-            <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">{how.title}</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">How it works</div>
+            <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">{how.title}</h2>
             <p className="mx-auto mt-3 max-w-xl text-[16px] leading-7 text-[var(--portea-ink-soft)] sm:text-[17px]">{how.sub}</p>
           </Reveal>
           <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -191,8 +198,8 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
       {/* TRUST */}
       <section className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">{trust.label}</div>
-          <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">{trust.title}</h2>
+          <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">{trust.label}</div>
+          <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">{trust.title}</h2>
         </Reveal>
         <div className="mx-auto mt-9 grid max-w-3xl gap-5 text-left sm:mt-10 sm:grid-cols-2 sm:gap-6">
           {trust.testimonials.map((t) => (
@@ -229,7 +236,7 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
       {/* FAQ */}
       <section className="mx-auto max-w-[760px] px-5 py-14 sm:px-6 sm:py-20">
         <Reveal>
-          <h2 className="text-center text-[1.7rem] text-[var(--portea-ink)] sm:text-[2.1rem]">Common questions</h2>
+          <h2 className="text-center text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">Common questions</h2>
         </Reveal>
         <div className="mt-8 space-y-3 sm:mt-10">
           {faqs.map((f, i) => (
@@ -268,7 +275,7 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
       {/* FINAL CTA */}
       <section className="bg-[var(--portea-teal-dark)] px-5 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-[1.7rem] leading-tight text-white sm:text-[2.1rem]">{final.title}</h2>
+          <h2 className="mx-auto max-w-2xl text-[1.95rem] leading-[1.18] text-white sm:text-[2.45rem]">{final.title}</h2>
           <p className="mx-auto mt-3 max-w-lg text-[15.5px] leading-7 text-white/80 sm:text-base">{final.sub}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="#form" className="btn btn-primary px-8 py-4 text-base">

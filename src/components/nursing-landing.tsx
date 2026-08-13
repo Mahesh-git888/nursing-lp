@@ -144,16 +144,6 @@ export function NursingLanding() {
               <a href="#form" className={btnPrimary}>Get a free assessment</a>
               <a href={PHONE_HREF} className={btnSecondary}>Call {PHONE_DISPLAY}</a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
-              {BADGES.map((b) => (
-                <div key={b.label} className="group flex items-center gap-2.5 text-sm font-medium text-[var(--portea-ink-soft)]">
-                  <span className="icon-tile flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--portea-teal-line)] bg-white text-[var(--portea-teal)]">
-                    <b.icon className="h-6 w-6" />
-                  </span>
-                  {b.label}
-                </div>
-              ))}
-            </div>
           </Reveal>
           <Reveal>
             <div className="overflow-hidden rounded-[1.6rem] border border-white bg-white p-2 shadow-[0_30px_60px_-28px_rgba(13,34,34,0.3)] sm:rounded-[1.75rem] sm:p-2.5">
@@ -163,14 +153,31 @@ export function NursingLanding() {
             </div>
           </Reveal>
         </div>
+
+        {/* Trust badges get the full page width so all four sit on one line at
+            desktop instead of wrapping inside the narrow hero column. */}
+        <div className="mx-auto max-w-[1120px] px-5 pb-12 sm:px-6 sm:pb-14 lg:pb-16">
+          <Reveal>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-[var(--portea-teal-line)] pt-8 lg:grid-cols-4">
+              {BADGES.map((b) => (
+                <div key={b.label} className="group flex items-center gap-3 text-[14.5px] font-medium text-[var(--portea-ink-soft)]">
+                  <span className="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--portea-teal-line)] bg-white text-[var(--portea-teal)]">
+                    <b.icon className="h-6 w-6" />
+                  </span>
+                  <span className="lg:whitespace-nowrap">{b.label}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* PROBLEM */}
       <section className="mx-auto max-w-[1120px] px-5 py-14 sm:px-6 sm:py-20">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
           <Reveal>
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">The reality today</div>
-            <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">Managing your parent&apos;s care alone is exhausting</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">The reality today</div>
+            <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">Managing your parent&apos;s care alone is exhausting</h2>
             <div className="mt-7 space-y-5">
               {PROBLEMS.map((p) => (
                 <div key={p.title} className="group flex gap-4">
@@ -208,8 +215,8 @@ export function NursingLanding() {
       <section id="how" className="scroll-mt-20 bg-[var(--portea-cream)]">
         <div className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
           <Reveal>
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">How it works</div>
-            <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">From your first call to care at home</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">How it works</div>
+            <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">From your first call to care at home</h2>
             <p className="mx-auto mt-3 max-w-xl text-[16px] leading-7 text-[var(--portea-ink-soft)] sm:text-[17px]">Your health manager handles the matching, placement, training, and ongoing monitoring.</p>
           </Reveal>
           <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -230,8 +237,8 @@ export function NursingLanding() {
       <section id="caregivers" className="scroll-mt-20">
         <div className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
           <Reveal>
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">Caregivers and clinicians</div>
-            <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">The right caregiver for your parent&apos;s needs</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">Caregivers and clinicians</div>
+            <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">The right caregiver for your parent&apos;s needs</h2>
             <p className="mx-auto mt-3 max-w-xl text-[16px] leading-7 text-[var(--portea-ink-soft)] sm:text-[17px]">Not sure what your parent needs? Your health manager recommends the right type of caregiver after understanding their condition.</p>
           </Reveal>
           <div className="mt-10 grid gap-4 text-left sm:mt-11 sm:grid-cols-2 lg:grid-cols-3">
@@ -265,8 +272,8 @@ export function NursingLanding() {
       <section id="programs" className="scroll-mt-20 bg-[var(--portea-cream)]">
         <div className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
           <Reveal>
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">Specialized programs</div>
-            <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">Caregivers trained for specific conditions</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">Specialized programs</div>
+            <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">Caregivers trained for specific conditions</h2>
             <p className="mx-auto mt-3 max-w-xl text-[16px] leading-7 text-[var(--portea-ink-soft)] sm:text-[17px]">Your health manager matches a caregiver with the right training for your parent&apos;s situation.</p>
           </Reveal>
           <div className="mt-9 grid gap-5 text-left sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -304,8 +311,8 @@ export function NursingLanding() {
       {/* TRUST */}
       <section className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--portea-teal-dark)]">Why families trust Portea</div>
-          <h2 className="mt-3 text-[1.7rem] leading-tight text-[var(--portea-ink)] sm:text-[2.1rem]">Every caregiver is verified, trained, and monitored</h2>
+          <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">Why families trust Portea</div>
+          <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">Every caregiver is verified, trained, and monitored</h2>
           <div className="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-8 sm:gap-x-14">
             {STATS.map((s) => (
               <div key={s.lbl} className="text-center">
@@ -344,7 +351,7 @@ export function NursingLanding() {
       {/* FAQ */}
       <section className="mx-auto max-w-[760px] px-5 py-14 sm:px-6 sm:py-20">
         <Reveal>
-          <h2 className="text-center text-[1.7rem] text-[var(--portea-ink)] sm:text-[2.1rem]">Common questions</h2>
+          <h2 className="text-center text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">Common questions</h2>
         </Reveal>
         <div className="mt-8 space-y-3 sm:mt-10">
           {NURSING_FAQS.map((f, i) => (
@@ -364,7 +371,7 @@ export function NursingLanding() {
       {/* FINAL CTA */}
       <section className="bg-[var(--portea-teal-dark)] px-5 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-[1.7rem] leading-tight text-white sm:text-[2.1rem]">Get a free assessment for your parent</h2>
+          <h2 className="mx-auto max-w-2xl text-[1.95rem] leading-[1.18] text-white sm:text-[2.45rem]">Get a free assessment for your parent</h2>
           <p className="mx-auto mt-3 max-w-lg text-[15.5px] leading-7 text-white/80 sm:text-base">Tell us about your parent&apos;s needs. A health manager will call you to recommend the right caregiver and level of support.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="#form" className="btn btn-primary px-8 py-4 text-base">
