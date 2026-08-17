@@ -52,7 +52,7 @@ const DEFAULT_SERVICE =
   process.env.SALES_SERVICE_NURSING?.trim() || "12 Hr Nursing - Classic";
 
 const PAGE_UUID =
-  process.env.SALES_PAGE_UUID_NURSING?.trim() || "nursing-portea-com-lp";
+  process.env.SALES_PAGE_UUID_NURSING?.trim() || "caregiver-portea-com-lp";
 
 const SITE_ORIGIN = SITE_URL;
 
@@ -109,7 +109,7 @@ export async function POST(request: Request) {
     subcategory: w("general"),
     brandId: w(process.env.SALES_BRAND_ID?.trim() || "1"),
     page_type: w("general"),
-    page_name: w("nursing.portea.com"),
+    page_name: w("caregiver.portea.com"),
     page_url: w(pageUrl),
     comments: w(comments),
     unique_id_for_lead: w(randomUUID()),

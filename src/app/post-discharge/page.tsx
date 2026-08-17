@@ -101,6 +101,16 @@ const content: NursingSubPageContent = {
           "Sagar was very prompt in his responses, and in coordinating with the patient and attender, making everything easy. I could concentrate on my recovery without any external worries. Sangeetha was very calm, prompt in her actions and very attentive to all my needs, be it medicines or exercises. There was such a comfort level with her. I never felt she was an outsider.",
         source: "Prabha I., Mumbai · Nursing Attendant during recovery, August 2026",
       },
+      {
+        quote:
+          "Ms. Abhinaya was caring and knowledgeable on the medical front. She took good care of my mother, aged 72 years, after a minor surgery. We were relieved that my mother was in safe care.",
+        source: "Prema Sekaran D. · Nursing after surgery",
+      },
+      {
+        quote:
+          "A quick note of gratitude to the Portea team. The service and the attendant were really good, and offered us great relief and assistance post the surgery. Many thanks for your help.",
+        source: "Manu Chandra, Mumbai · Post-surgical care at home",
+      },
     ],
     stats: [
       { val: "10,000+", lbl: "Clinicians in our network" },

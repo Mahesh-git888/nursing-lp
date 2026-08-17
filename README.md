@@ -1,4 +1,4 @@
-# Portea Nursing funnel (nursing.portea.com)
+# Portea caregiver funnel (caregiver.portea.com)
 
 Standalone site for the Nursing Attendant and home nursing funnel. Separate
 codebase, separate Vercel project, separate domain from care.portea.com.
@@ -13,7 +13,7 @@ are separate properties.
 
 - Built and deployed. Live at the URL below, behind Vercel's login.
 - **The lead form works.** `SALES_WEBHOOK_URL` is set and pointing at **stage**.
-- **Not on nursing.portea.com yet.** The domain still needs attaching.
+- **Not on caregiver.portea.com yet.** The domain still needs attaching.
 
 Vercel project: `akshita-ganeshs-projects/nursing-lp`
 Current URL: https://nursing-6llzw12js-akshita-ganeshs-projects.vercel.app
@@ -24,25 +24,17 @@ Current URL: https://nursing-6llzw12js-akshita-ganeshs-projects.vercel.app
 
 | Environment | `SALES_WEBHOOK_URL` |
 | --- | --- |
-| Production | `https://stage.ops.portea.com/webservice/ubWebhook` |
+| Production | `https://ops.portea.com/webservice/ubWebhook` (**live**) |
 | Development | `https://stage.ops.portea.com/webservice/ubWebhook` |
 | Preview | **not set** |
 
-Production points at **stage on purpose**, because no custom domain is attached
-yet, so this project's "production" is really the review environment. Nothing
-here can create a real ops lead.
+**Production is live.** Any form submission on a production deployment creates a
+real ops lead and, because `loadToDialer` is `1`, the dialer may call the number
+that was entered. Do not use it for casual testing.
 
-### Before attaching the domain, switch it to live ops
-
-This is the one step that loses leads if it is missed. Real traffic hitting a
-stage webhook means the leads are never created for sales.
-
-```
-vercel env rm SALES_WEBHOOK_URL production --yes --scope akshita-ganeshs-projects
-vercel env add SALES_WEBHOOK_URL production --value "https://ops.portea.com/webservice/ubWebhook" --no-sensitive --force --yes --scope akshita-ganeshs-projects
-```
-
-Then redeploy, because environment changes only apply to new deployments.
+To test safely, use a preview deployment once Preview has the stage webhook set
+(see below), or run locally with
+`SALES_WEBHOOK_URL=https://stage.ops.portea.com/webservice/ubWebhook npm run dev`.
 
 ### Why Preview has no value
 
@@ -65,10 +57,10 @@ want to verify what you stored.
 
 ## Attach the domain
 
-In the Vercel project, add `nursing.portea.com` as a domain, then create the DNS
+In the Vercel project, add `caregiver.portea.com` as a domain, then create the DNS
 record Vercel shows you at whoever hosts portea.com's DNS. `NEXT_PUBLIC_SITE_URL`
 does not need setting, because the code already defaults to
-`https://nursing.portea.com` for canonicals, sitemap and schema.
+`https://caregiver.portea.com` for canonicals, sitemap and schema.
 
 Do the webhook switch above at the same time.
 
@@ -78,7 +70,7 @@ Do the webhook switch above at the same time.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://nursing.portea.com` | Canonicals, sitemap, schema. Override per environment. |
+| `NEXT_PUBLIC_SITE_URL` | `https://caregiver.portea.com` | Canonicals, sitemap, schema. Override per environment. |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | unset | Google Ads conversion tag. No tag loads until this is set. |
 | `NEXT_PUBLIC_GTM_ID` | unset | GTM container. No container loads until this is set. |
 | `SALES_SERVICE_NURSING` | `12 Hr Nursing - Classic` | Ops service string. |

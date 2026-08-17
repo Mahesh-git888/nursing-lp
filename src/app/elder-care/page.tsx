@@ -103,6 +103,11 @@ const content: NursingSubPageContent = {
           "I am writing to express my deepest gratitude to Portea for the caretaker services provided to my father over the past four years. I would especially like to commend Mr. Pravin and Mr. Chetan for their unwavering dedication, kindness and professionalism. They carried out their duties with immense patience, courtesy and genuine compassion, which brought great comfort to my father and our entire family. I sincerely appreciate your prompt responsiveness and seamless communication whenever I reached out to your team.",
         source: "Dr. Mohan D., Mumbai · Nursing Attendant, four years of care",
       },
+      {
+        quote:
+          "This is an expression of sincere appreciation towards the services rendered by Mr Jeemon, Portea Manager. He has been very supportive. He is polite and professional in his dealing and we hope and look forward to a similar experience in the future as well.",
+        source: "Krishna Swamy Rajgopalan, Pune · Home nursing",
+      },
     ],
     stats: [
       { val: "10,000+", lbl: "Clinicians in our network" },

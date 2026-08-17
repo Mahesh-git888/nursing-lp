@@ -10,9 +10,14 @@ import "./globals.css";
 
 // Fraunces for headings, Poppins for body, matching portea.com. next/font
 // self-hosts both, so there is no request to Google and no layout shift.
+// Fraunces is a variable font. Weight comes from the wght axis, and SOFT/WONK
+// are requested explicitly so they can be controlled. WONK is Fraunces' own
+// "quirky letterform" axis: left at its default it swaps in a splayed f and a
+// curled g that read as a rendering fault at heading sizes. globals.css pins
+// WONK to 0. Normal style only, since the hero accent uses `not-italic`.
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  axes: ["SOFT", "WONK", "opsz"],
   style: ["normal"],
   display: "swap",
   variable: "--font-fraunces",

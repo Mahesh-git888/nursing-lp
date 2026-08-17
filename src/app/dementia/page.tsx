@@ -101,6 +101,11 @@ const content: NursingSubPageContent = {
           "Kajal was very professional and helpful. Her efforts to help my mother-in-law recover soon were very genuine and commendable. I appreciate Kajal's help and efforts a lot. She was excellent in all her work. Thank you to Sagar for helping us connect with such professional and helpful staff.",
         source: "Krupa B., neurophysiotherapist, Mumbai · Nursing Attendant, July 2026",
       },
+      {
+        quote:
+          "Laxmi, a nursing attendant, has been serving the patient for the past one and a half years with utmost dedication. She had a very good chemistry with the patient. She is able to manage the patient whose walk and talk were impaired. During her shift I and my family members get more relief and confidence.",
+        source: "V. Subramanya Sarma · Nursing Attendant, 18 months of care",
+      },
     ],
     stats: [
       { val: "10,000+", lbl: "Clinicians in our network" },

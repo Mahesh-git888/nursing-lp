@@ -91,10 +91,22 @@ const STATS = [
 // and phone numbers from that log are never published.
 const TESTIMONIALS = [
   {
+    name: "Prakash Suratkar, Mumbai",
+    role: "Nursing Attendant",
+    quote:
+      "I availed Nursing Attendant service for my mother and must say that the services provided by the person who visited my home were excellent. The nursing attendants who visited our house for the last one month were very proactive and kind. The manager Mr. Joji was very communicative.",
+  },
+  {
     name: "Anila D., Mumbai",
     role: "Nursing Attendant, June 2026",
     quote:
       "I want to express my appreciation for the excellent coordination in assigning us attendant Akansha. The communication and updates were seamless and kept us well informed throughout. Akansha was punctual, kind, patient and provided my mother-in-law with exceptional care. We felt completely at ease knowing she was in such good hands.",
+  },
+  {
+    name: "Sudhir Mehta",
+    role: "Home nursing",
+    quote:
+      "Brother Prince had assisted us with medical assistance. He was very good and efficient. Would highly recommend his services to everyone. He ranks 10 out of 10 on all matters. Thank you and Prince for the timely help and service.",
   },
   {
     name: "Irum J., Mumbai",
@@ -294,27 +306,32 @@ export function NursingLanding() {
           <div className="mt-9 grid gap-5 text-left sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {PROGRAMS.map((p) => {
               const card = (
-                <div className="group lift h-full overflow-hidden rounded-2xl border border-[var(--portea-line)] bg-white hover:border-[var(--portea-teal)] hover:shadow-[0_18px_40px_-24px_rgba(13,34,34,0.35)]">
+                // Flex column with mt-auto on the link row, so "See how it
+                // works" sits on the same baseline in every card regardless of
+                // how long the title and body run.
+                <div className="group lift flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--portea-line)] bg-white hover:border-[var(--portea-teal)] hover:shadow-[0_18px_40px_-24px_rgba(13,34,34,0.35)]">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={p.img} alt={p.title} fill sizes="(max-width: 768px) 92vw, 260px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <span className="icon-tile flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--portea-teal-soft)] text-[var(--portea-teal)]">
                       <p.icon className="h-6 w-6" />
                     </span>
                     <h3 className="mt-3 text-[15.5px] font-semibold text-[var(--portea-ink)]">{p.title}</h3>
                     <p className="mt-1.5 text-[13.5px] leading-[1.7] text-[var(--portea-ink-soft)]">{p.body}</p>
-                    {p.href ? (
-                      <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--portea-orange-ink)]">
-                        See how it works
-                        <span className="transition-transform group-hover:translate-x-1">→</span>
-                      </span>
-                    ) : null}
+                    <span className="mt-auto pt-4 text-[13px] font-semibold text-[var(--portea-orange-ink)]">
+                      {p.href ? (
+                        <span className="inline-flex items-center gap-1">
+                          See how it works
+                          <span className="transition-transform group-hover:translate-x-1">→</span>
+                        </span>
+                      ) : null}
+                    </span>
                   </div>
                 </div>
               );
               return (
-                <Reveal key={p.title}>
+                <Reveal key={p.title} className="h-full">
                   {p.href ? <Link href={p.href} className="block h-full">{card}</Link> : card}
                 </Reveal>
               );

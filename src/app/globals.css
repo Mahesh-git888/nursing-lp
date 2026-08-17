@@ -70,6 +70,11 @@ h4 {
   font-weight: 600;
   letter-spacing: -0.015em;
   text-wrap: balance;
+  /* WONK 0 turns off Fraunces' quirky letterforms, which otherwise give a
+     splayed "f" and curled "g". SOFT 0 keeps the terminals crisp, and opsz
+     tracks display sizes. */
+  font-variation-settings: "opsz" 32, "SOFT" 0, "WONK" 0;
+  font-feature-settings: "liga" 0, "dlig" 0;
 }
 
 button,
