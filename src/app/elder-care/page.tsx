@@ -93,7 +93,7 @@ const content: NursingSubPageContent = {
       {
         quote:
           "Finding a suitable replacement at short notice was proving to be quite difficult, and I was genuinely concerned about how we would manage. Your proactive approach and willingness to step in and arrange a caretaker at short notice was extremely helpful and reassuring. Ashwini was extremely caring, attentive, patient and responsible, and took genuine interest in my mother's comfort and well-being.",
-        source: "Ramkumar K.S., Mumbai · Nursing Attendant, August 2026",
+        source: "Ramkumar K.S., Mumbai · Nursing Attendant",
       },
       {
         // Trimmed from a longer letter. The original opens by saying the father

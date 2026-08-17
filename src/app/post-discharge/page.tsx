@@ -99,7 +99,7 @@ const content: NursingSubPageContent = {
       {
         quote:
           "Sagar was very prompt in his responses, and in coordinating with the patient and attender, making everything easy. I could concentrate on my recovery without any external worries. Sangeetha was very calm, prompt in her actions and very attentive to all my needs, be it medicines or exercises. There was such a comfort level with her. I never felt she was an outsider.",
-        source: "Prabha I., Mumbai · Nursing Attendant during recovery, August 2026",
+        source: "Prabha I., Mumbai · Nursing Attendant during recovery",
       },
       {
         quote:

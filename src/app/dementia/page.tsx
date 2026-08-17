@@ -94,12 +94,12 @@ const content: NursingSubPageContent = {
       {
         quote:
           "We are very happy with Satya. He is polite, courteous and knows his job well. He is taking good care of my Dad. My mom suddenly fell sick yesterday. Thanks to Satya's presence, we could immediately tend to her. He goes out of his way to care for the elderly.",
-        source: "Syamala G., Bangalore · Nursing Attendant for a dementia and Parkinson's patient, July 2026",
+        source: "Syamala G., Bangalore · Nursing Attendant for a dementia and Parkinson's patient",
       },
       {
         quote:
           "Kajal was very professional and helpful. Her efforts to help my mother-in-law recover soon were very genuine and commendable. I appreciate Kajal's help and efforts a lot. She was excellent in all her work. Thank you to Sagar for helping us connect with such professional and helpful staff.",
-        source: "Krupa B., neurophysiotherapist, Mumbai · Nursing Attendant, July 2026",
+        source: "Krupa B., neurophysiotherapist, Mumbai · Nursing Attendant",
       },
       {
         quote:

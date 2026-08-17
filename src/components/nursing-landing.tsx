@@ -69,13 +69,13 @@ const CAREGIVERS = [
   { icon: Clipboard, tint: "bg-[var(--portea-teal-soft)] text-[var(--portea-teal)]", title: "Care Manager", body: "A licensed clinician who becomes your parent's single point of contact. Builds the plan, coordinates services, trains caregivers, sends weekly updates.", tag: "Included with placement" },
 ];
 
-// `href` points at the matching sub-page where one exists. ICU step-down has no
-// dedicated page, so that card stays static.
+// `href` points at the matching sub-page. ICU step-down has no page of its own,
+// so it sends people to the form instead of nowhere.
 const PROGRAMS = [
-  { icon: Brain, img: "/dementia-1.webp", href: "/dementia", title: "Dementia and Memory Care", body: "Attendants trained in cognitive stimulation, sundowning management, safety protocols, and structured routines for moderate-stage patients." },
-  { icon: HeartPulse, img: "/post-discharge-home1.webp", href: "/post-discharge", title: "Post-Surgical Recovery", body: "Nurses and attendants for discharge coordination, wound care, medication management, physio support, and return-to-function tracking." },
-  { icon: HomeIcon, img: "/elder-care-2.png", href: "/elder-care", title: "Daily Elder Care", body: "Trained attendants for daily support with mobility, bathing, feeding, companionship, and medication reminders for ageing parents." },
-  { icon: Lungs, img: "/post-discharge-2.png", href: null, title: "ICU Step-Down and Ventilator Care", body: "ICU-trained nurses for ventilator management, tracheostomy care, feeding tube management, and continuous vitals monitoring at home." },
+  { icon: Brain, img: "/dementia-1.webp", href: "/dementia", cta: "See how it works", title: "Dementia and Memory Care", body: "Attendants trained in cognitive stimulation, sundowning management, safety protocols, and structured routines for moderate-stage patients." },
+  { icon: HeartPulse, img: "/post-discharge-home1.webp", href: "/post-discharge", cta: "See how it works", title: "Post-Surgical Recovery", body: "Nurses and attendants for discharge coordination, wound care, medication management, physio support, and return-to-function tracking." },
+  { icon: HomeIcon, img: "/elder-care-2.png", href: "/elder-care", cta: "See how it works", title: "Daily Elder Care", body: "Trained attendants for daily support with mobility, bathing, feeding, companionship, and medication reminders for ageing parents." },
+  { icon: Lungs, img: "/post-discharge-2.png", href: "#form", cta: "Get a free care assessment", title: "ICU Step-Down and Ventilator Care", body: "ICU-trained nurses for ventilator management, tracheostomy care, feeding tube management, and continuous vitals monitoring at home." },
 ];
 
 const STATS = [
@@ -98,7 +98,7 @@ const TESTIMONIALS = [
   },
   {
     name: "Anila D., Mumbai",
-    role: "Nursing Attendant, June 2026",
+    role: "Nursing Attendant",
     quote:
       "I want to express my appreciation for the excellent coordination in assigning us attendant Akansha. The communication and updates were seamless and kept us well informed throughout. Akansha was punctual, kind, patient and provided my mother-in-law with exceptional care. We felt completely at ease knowing she was in such good hands.",
   },
@@ -110,7 +110,7 @@ const TESTIMONIALS = [
   },
   {
     name: "Irum J., Mumbai",
-    role: "Nursing Attendant, July 2026",
+    role: "Nursing Attendant",
     quote:
       "My family and I personally wanted to thank you for all the service given by your company. It was amazing. We have recommended other people as well. Joji, thank you for all your support. You have been a call away for us in any situation.",
   },
@@ -319,20 +319,22 @@ export function NursingLanding() {
                     </span>
                     <h3 className="mt-3 text-[15.5px] font-semibold text-[var(--portea-ink)]">{p.title}</h3>
                     <p className="mt-1.5 text-[13.5px] leading-[1.7] text-[var(--portea-ink-soft)]">{p.body}</p>
-                    <span className="mt-auto pt-4 text-[13px] font-semibold text-[var(--portea-orange-ink)]">
-                      {p.href ? (
-                        <span className="inline-flex items-center gap-1">
-                          See how it works
-                          <span className="transition-transform group-hover:translate-x-1">→</span>
-                        </span>
-                      ) : null}
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[13px] font-semibold text-[var(--portea-orange-ink)]">
+                      {p.cta}
+                      <span className="transition-transform group-hover:translate-x-1">→</span>
                     </span>
                   </div>
                 </div>
               );
               return (
                 <Reveal key={p.title} className="h-full">
-                  {p.href ? <Link href={p.href} className="block h-full">{card}</Link> : card}
+                  {/* "#form" is an in-page anchor, so it uses a plain <a>
+                      rather than next/link's router navigation. */}
+                  {p.href.startsWith("#") ? (
+                    <a href={p.href} className="block h-full">{card}</a>
+                  ) : (
+                    <Link href={p.href} className="block h-full">{card}</Link>
+                  )}
                 </Reveal>
               );
             })}

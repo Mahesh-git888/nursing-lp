@@ -4,8 +4,12 @@
 //
 // Every slide stays in the DOM and is only moved offscreen by a transform, so
 // crawlers and AI engines read all of them regardless of which one is showing.
-// Autoplay pauses on hover, on keyboard focus, and whenever the tab is hidden,
-// and is switched off entirely for anyone who prefers reduced motion.
+//
+// The loop runs continuously and always resumes on its own. It pauses only
+// while the pointer is over it, while a keyboard user is tabbed into it, or
+// while the tab is in the background. Clicking a dot or arrow does not stop it:
+// an earlier version paused on any focus, which meant one click left the button
+// focused and the rotation never restarted.
 //
 // Takes any number of items. Adding a testimonial means appending to the array
 // on the page; nothing here needs changing.
@@ -65,7 +69,11 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
       aria-label="What families say about their caregiver"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      // Only a keyboard focus pauses. A mouse click on a dot leaves the button
+      // focused, and pausing on that would stop the loop for good.
+      onFocusCapture={(e) => {
+        if ((e.target as HTMLElement).matches?.(":focus-visible")) setPaused(true);
+      }}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={onKeyDown}
     >
