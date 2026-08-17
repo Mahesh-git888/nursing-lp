@@ -78,7 +78,6 @@ export async function POST(request: Request) {
 
   const url = process.env.SALES_WEBHOOK_URL?.trim();
   if (!url) {
-    // eslint-disable-next-line no-console
     console.error("[nursing-intake] SALES_WEBHOOK_URL not set; lead not forwarded", {
       city,
     });
@@ -145,14 +144,12 @@ export async function POST(request: Request) {
     });
     if (res.ok) return NextResponse.json({ ok: true });
     const detail = await res.text().catch(() => "");
-    // eslint-disable-next-line no-console
     console.error("[nursing-intake] webhook non-2xx", res.status, detail.slice(0, 160));
     return NextResponse.json(
       { error: "We could not save your request. Please call 1800 121 2323." },
       { status: 502 },
     );
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.error("[nursing-intake] webhook failed", err);
     return NextResponse.json(
       { error: "We could not save your request. Please call 1800 121 2323." },

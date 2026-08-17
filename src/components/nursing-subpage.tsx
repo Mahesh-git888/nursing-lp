@@ -10,7 +10,7 @@ import { NursingLeadForm } from "@/components/nursing-lead-form";
 import { NursingFooter } from "@/components/nursing-footer";
 import { NursingStickyCta } from "@/components/nursing-sticky-cta";
 import { Reveal } from "@/components/reveal";
-import { HandHeart } from "@/components/nursing-icons";
+import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/nursing-contact";
 
 export type NursingSubPageSlug = "elder-care" | "dementia" | "post-discharge";
@@ -201,21 +201,9 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
           <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">{trust.label}</div>
           <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">{trust.title}</h2>
         </Reveal>
-        <div className="mx-auto mt-9 grid max-w-3xl gap-5 text-left sm:mt-10 sm:grid-cols-2 sm:gap-6">
-          {trust.testimonials.map((t) => (
-            <Reveal key={t.source}>
-              <div className="group lift h-full rounded-2xl border border-[var(--portea-line)] bg-[var(--portea-cream)] p-6 sm:p-7">
-                <span className="icon-tile flex h-12 w-12 items-center justify-center rounded-full bg-white text-[var(--portea-teal)]">
-                  <HandHeart className="h-7 w-7" />
-                </span>
-                <blockquote className="mt-4 border-l-[3px] border-[var(--portea-teal-line)] pl-4 text-[14.5px] italic leading-[1.8] text-[var(--portea-ink-soft)]">
-                  {t.quote}
-                </blockquote>
-                <div className="mt-3 text-xs text-[var(--portea-muted)]">{t.source}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <TestimonialCarousel items={trust.testimonials} />
+        </Reveal>
         <Reveal>
           <div className="mt-11 flex flex-wrap justify-center gap-x-12 gap-y-8 sm:mt-12 sm:gap-x-14">
             {trust.stats.map((s) => (

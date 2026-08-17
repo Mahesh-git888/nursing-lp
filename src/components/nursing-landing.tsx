@@ -5,6 +5,7 @@ import { NursingLeadForm } from "@/components/nursing-lead-form";
 import { NursingFooter } from "@/components/nursing-footer";
 import { NursingStickyCta } from "@/components/nursing-sticky-cta";
 import { Reveal } from "@/components/reveal";
+import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import {
   Activity,
   BookOff,
@@ -336,25 +337,11 @@ export function NursingLanding() {
             ))}
           </div>
         </Reveal>
-        <div className="mx-auto mt-11 grid max-w-3xl gap-5 text-left sm:mt-12 sm:grid-cols-2 sm:gap-6">
-          {TESTIMONIALS.map((t) => (
-            <Reveal key={t.name}>
-              <div className="group lift h-full rounded-2xl border border-[var(--portea-line)] bg-[var(--portea-cream)] p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <span className="icon-tile flex h-12 w-12 items-center justify-center rounded-full bg-white text-[var(--portea-teal)]">
-                    <HandHeart className="h-7 w-7" />
-                  </span>
-                  <div>
-                    <div className="text-sm font-semibold text-[var(--portea-ink)]">{t.name}</div>
-                    <div className="text-xs font-semibold text-[var(--portea-teal-dark)]">{t.role}</div>
-                  </div>
-                </div>
-                <blockquote className="mt-4 border-l-[3px] border-[var(--portea-teal-line)] pl-4 text-[14.5px] italic leading-[1.8] text-[var(--portea-ink-soft)]">{t.quote}</blockquote>
-                <div className="mt-3 text-xs text-[var(--portea-muted)]">Portea customer appreciation program</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <TestimonialCarousel
+            items={TESTIMONIALS.map((t) => ({ quote: t.quote, source: `${t.name} · ${t.role}` }))}
+          />
+        </Reveal>
       </section>
 
       {/* FORM */}
