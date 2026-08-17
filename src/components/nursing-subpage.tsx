@@ -10,7 +10,7 @@ import { NursingLeadForm } from "@/components/nursing-lead-form";
 import { NursingFooter } from "@/components/nursing-footer";
 import { NursingStickyCta } from "@/components/nursing-sticky-cta";
 import { Reveal } from "@/components/reveal";
-import { TestimonialCarousel } from "@/components/testimonial-carousel";
+import { TestimonialMarquee } from "@/components/testimonial-marquee";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/nursing-contact";
 
 export type NursingSubPageSlug = "elder-care" | "dementia" | "post-discharge";
@@ -202,7 +202,7 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
           <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">{trust.title}</h2>
         </Reveal>
         <Reveal>
-          <TestimonialCarousel items={trust.testimonials} />
+          <TestimonialMarquee items={trust.testimonials} />
         </Reveal>
         <Reveal>
           <div className="mt-11 flex flex-wrap justify-center gap-x-12 gap-y-8 sm:mt-12 sm:gap-x-14">

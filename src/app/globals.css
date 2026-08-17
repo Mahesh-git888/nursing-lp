@@ -211,6 +211,64 @@ a.btn-on-dark:hover {
   padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
 }
 
+/* ---- Testimonial marquee ----
+   The track holds the list twice, so sliding it to -50% lands exactly where it
+   started and the loop is seamless. Full-bleed edges are faded so cards enter
+   and leave rather than being cut off. */
+.testimonial-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+@keyframes testimonial-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-track {
+  width: max-content;
+  animation: testimonial-scroll var(--marquee-duration, 60s) linear infinite;
+}
+
+/* Long quotes need a moment to read, so hovering holds the row still. */
+.testimonial-viewport:hover .testimonial-track,
+.testimonial-viewport:focus-within .testimonial-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-track {
+    animation: none;
+    width: auto;
+  }
+  /* With no animation the second copy would just be visible duplicates. */
+  .testimonial-track > [aria-hidden="true"] {
+    display: none;
+  }
+  .testimonial-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* ---- Scroll reveal. Content is always in the DOM so crawlers read it
    regardless; this only softens the entrance. ---- */
 .reveal {

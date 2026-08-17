@@ -5,7 +5,7 @@ import { NursingLeadForm } from "@/components/nursing-lead-form";
 import { NursingFooter } from "@/components/nursing-footer";
 import { NursingStickyCta } from "@/components/nursing-sticky-cta";
 import { Reveal } from "@/components/reveal";
-import { TestimonialCarousel } from "@/components/testimonial-carousel";
+import { TestimonialMarquee } from "@/components/testimonial-marquee";
 import {
   Activity,
   BookOff,
@@ -357,7 +357,7 @@ export function NursingLanding() {
           </div>
         </Reveal>
         <Reveal>
-          <TestimonialCarousel
+          <TestimonialMarquee
             items={TESTIMONIALS.map((t) => ({ quote: t.quote, source: `${t.name} · ${t.role}` }))}
           />
         </Reveal>
