@@ -126,7 +126,7 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
               first fold. Reversed on phones so the form comes first there. */}
           <Reveal className="flex w-full flex-col-reverse gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:flex-col lg:gap-3">
             <div className="overflow-hidden rounded-[1.5rem] border border-white bg-white p-2 shadow-[0_24px_50px_-30px_rgba(13,34,34,0.35)]">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem] lg:aspect-[16/6]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem]">
                 <Image src={hero.image.src} alt={hero.image.alt} fill sizes="(max-width: 1024px) 92vw, 520px" className="object-cover" priority />
               </div>
             </div>
