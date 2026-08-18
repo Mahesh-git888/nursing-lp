@@ -223,3 +223,101 @@ export const Dressing = ({ className }: P) => (
     <path d="M12 10.6v2.8M10.6 12h2.8" />
   </svg>
 );
+
+/* ---------------------------------------------------------------------------
+   Care scene pictograms, used on the testimonial cards.
+
+   Solid silhouettes on a 48-unit grid rather than the 24-unit line icons above,
+   because two human figures need the extra room to stay readable. Drawn from
+   scratch: the reference images that inspired these were watermarked stock, so
+   nothing here is traced from them.
+   ------------------------------------------------------------------------- */
+
+const scene = (className?: string) => ({
+  className,
+  viewBox: "0 0 48 48",
+  fill: "currentColor",
+  xmlns: "http://www.w3.org/2000/svg",
+});
+
+/** Nurse standing at a bedside with an IV stand. Post-discharge and nursing. */
+export const SceneBedside = ({ className }: P) => (
+  <svg {...scene(className)}>
+    {/* bed */}
+    <path d="M4 26h2v12H4V26zm2 6h30a4 4 0 0 1 4 4v2H6v-6z" />
+    <path d="M38 38h2v6h-2v-6zM6 38h2v6H6v-6z" />
+    {/* patient: head on the pillow, blanket over the legs */}
+    <circle cx="13" cy="27" r="3.2" />
+    <path d="M17 30.5c4 0 8 .6 11 1.5H17v-1.5z" />
+    {/* caregiver */}
+    <circle cx="31" cy="12" r="4" />
+    <path d="M27.5 17h7a3 3 0 0 1 3 3v9h-3v-6l-1 6h-5.5l-1-6v6h-2.5v-9a3 3 0 0 1 3-3z" />
+    <path d="M27 24.5c-2.6 1.2-5 2.6-7 4.2l1.4 1.7c1.9-1.5 4-2.8 6.4-3.9l-.8-2z" />
+    {/* IV stand */}
+    <path d="M43 6h1.6v32H43V6z" />
+    <path d="M40.6 8h6.4v5.5a3.2 3.2 0 0 1-6.4 0V8z" />
+    <path d="M40.4 43.4h6.8v1.6h-6.8v-1.6zM43 38h1.6v5.4H43V38z" />
+  </svg>
+);
+
+/** Caregiver steadying someone using a walking frame. Elder care and mobility. */
+export const SceneWalker = ({ className }: P) => (
+  <svg {...scene(className)}>
+    {/* caregiver */}
+    <circle cx="10" cy="9" r="4" />
+    <path d="M6.5 14h7a3 3 0 0 1 3 3v11h-3.2v14h-3V32h-.6v10h-3V28H3.5V17a3 3 0 0 1 3-3z" />
+    {/* the person being helped */}
+    <circle cx="24" cy="12.5" r="3.8" />
+    <path d="M20.6 17.4h6.8a2.8 2.8 0 0 1 2.8 2.8v9.6h-2.7v12.2h-2.8V33.6h-.6v8.4h-2.8V29.8h-2.7v-9.6a2.8 2.8 0 0 1 2-2.8z" />
+    {/* caregiver's supporting arm across the back */}
+    <path d="M15.4 19.2c1.9 0 3.8.5 5.5 1.5l-1.1 2.3a9.4 9.4 0 0 0-4.4-1.3v-2.5z" />
+    {/* both hands forward onto the frame */}
+    <path d="M28.6 20.6c2.4.8 4.6 2 6.6 3.6l-1.5 1.9a20 20 0 0 0-5.6-3.1l.5-2.4z" />
+    {/* walking frame, directly in front */}
+    <path d="M33.4 24h1.9v16h-1.9V24zm7.4 0h1.9v16h-1.9V24z" />
+    <path d="M33.4 24h9.3v1.9h-9.3V24zm0 6.6h9.3v1.7h-9.3v-1.7z" />
+    <circle cx="34.3" cy="42" r="2.1" />
+    <circle cx="41.7" cy="42" r="2.1" />
+  </svg>
+);
+
+/** Caregiver sitting at the bedside of a patient propped up in bed. */
+export const SceneSeated = ({ className }: P) => (
+  <svg {...scene(className)}>
+    {/* bed: headboard on the left, base and legs */}
+    <path d="M2 16h2.6v18H2V16z" />
+    <path d="M4.6 28h22a2.6 2.6 0 0 1 2.6 2.6V34H4.6v-6z" />
+    <path d="M4.6 34h2.2v6H4.6v-6zm22.4 0h2.2v6H27v-6z" />
+    {/* patient propped against the headboard, blanket over the legs */}
+    <circle cx="10.5" cy="16.5" r="3.6" />
+    <path d="M7 21h7a2.7 2.7 0 0 1 2.7 2.7V28H4.3v-4.3A2.7 2.7 0 0 1 7 21z" />
+    <path d="M16.7 24.6h8.6a2.7 2.7 0 0 1 2.7 2.7V28H16.7v-3.4z" />
+    {/* caregiver on a stool at the bedside */}
+    <circle cx="37" cy="13" r="4" />
+    <path d="M33.2 18h7.6a3 3 0 0 1 3 3v10h-13.6V21a3 3 0 0 1 3-3z" />
+    {/* thighs and lower legs, seated */}
+    <path d="M30.2 31h13.6v3.2h-4.4V42h-3v-7.8h-2.8V42h-3v-7.8h-0.4V31z" />
+    {/* the near hand reaching to the patient */}
+    <path d="M32.4 23.4c-2.6.9-5 2.2-7.2 3.9l1.5 1.9c1.9-1.5 4-2.6 6.3-3.4l-.6-2.4z" />
+    {/* stool */}
+    <path d="M29.4 34h15v2.2h-15V34z" />
+  </svg>
+);
+
+/** Caregiver assisting someone seated: grooming and daily personal care. */
+export const ScenePersonalCare = ({ className }: P) => (
+  <svg {...scene(className)}>
+    {/* caregiver standing */}
+    <circle cx="13" cy="8.5" r="4.2" />
+    <path d="M9.2 13.8h7.6a3.2 3.2 0 0 1 3.2 3.2v11h-3.4v15.6h-3.2V31.4h-.8v12.2H9.4V28H6V17a3.2 3.2 0 0 1 3.2-3.2z" />
+    {/* the caregiver's arm reaching across */}
+    <path d="M19 18.6c3 .6 5.8 1.9 8.2 3.9l-1.6 2c-2-1.6-4.4-2.7-6.9-3.2l.3-2.7z" />
+    {/* seated person */}
+    <circle cx="31.5" cy="18" r="4" />
+    <path d="M27.6 23h7.8a3 3 0 0 1 3 3v6h-13.8v-6a3 3 0 0 1 3-3z" />
+    <path d="M24.6 32h13.8v3.2H30v6.4h-3.2V35.2h-2.2V32z" />
+    {/* stool */}
+    <path d="M23 36h17v2.4H23V36z" />
+    <path d="M25 38.4h2v5.2h-2v-5.2zm11 0h2v5.2h-2v-5.2z" />
+  </svg>
+);

@@ -82,7 +82,7 @@ const STATS = [
   { val: "10,000+", lbl: "Clinicians in our network" },
   { val: "135+", lbl: "Cities across India" },
   { val: "2M+", lbl: "Patients served since 2013" },
-  { val: "100%", lbl: "Background-verified caregivers" },
+  { val: "120,000+", lbl: "Home visits every month" },
 ];
 
 // Real appreciations from Portea's Nursing Attendant log. Attribution is first
@@ -342,8 +342,10 @@ export function NursingLanding() {
         </div>
       </section>
 
-      {/* TRUST */}
-      <section className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
+      {/* TRUST. Tinted full-width band so the testimonials read as a distinct,
+          highlighted section rather than more body copy. */}
+      <section className="bg-[var(--portea-teal-soft)]">
+        <div className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
           <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">Why families trust Portea</div>
           <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">Every caregiver is verified, trained, and monitored</h2>
@@ -361,6 +363,7 @@ export function NursingLanding() {
             items={TESTIMONIALS.map((t) => ({ quote: t.quote, source: `${t.name} · ${t.role}` }))}
           />
         </Reveal>
+        </div>
       </section>
 
       {/* FORM */}

@@ -195,8 +195,10 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
         </div>
       </section>
 
-      {/* TRUST */}
-      <section className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
+      {/* TRUST. Tinted full-width band so the testimonials read as a distinct,
+          highlighted section rather than more body copy. */}
+      <section className="bg-[var(--portea-teal-soft)]">
+        <div className="mx-auto max-w-[1120px] px-5 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
           <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--portea-teal-dark)]">{trust.label}</div>
           <h2 className="mt-3 text-[1.95rem] leading-[1.18] text-[var(--portea-ink)] sm:text-[2.45rem]">{trust.title}</h2>
@@ -214,6 +216,7 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
             ))}
           </div>
         </Reveal>
+        </div>
       </section>
 
       {/* FORM */}

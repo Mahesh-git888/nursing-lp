@@ -166,6 +166,10 @@ same check:** crop the bottom-right corner and look before shipping.
 
 ## Also open
 
+- **The 120,000+ monthly visits figure.** Added to the main page stats in place
+  of "100% background-verified". Confirm the source and that it is current
+  before the pages take paid traffic, the same way the changelist asks for the
+  clinician and patient counts.
 - **City count.** The spec said 30+, this uses 135+ to match portea.com. Confirm
   with marketing. It appears in the `stats` array and the "Is Portea available in
   our city?" FAQ of each page file.
