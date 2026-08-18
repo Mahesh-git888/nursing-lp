@@ -100,7 +100,7 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
 
       {/* HERO */}
       <section className="bg-[var(--portea-cream)]">
-        <div className="mx-auto grid max-w-[1120px] items-center gap-10 px-5 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
+        <div className="mx-auto grid max-w-[1180px] items-start gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-10">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--portea-teal-line)] bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[var(--portea-muted)]">
               Portea · <strong className="text-[var(--portea-teal-dark)]">{hero.tag}</strong>
@@ -112,21 +112,31 @@ export function NursingSubPage({ content }: { content: NursingSubPageContent }) 
               </p>
             ) : null}
 
-            <h1 className="mt-5 text-[2.05rem] leading-[1.14] text-[var(--portea-ink)] sm:mt-6 sm:text-[2.7rem] lg:text-[3.05rem]">
+            <h1 className="mt-4 text-[1.8rem] leading-[1.16] text-[var(--portea-ink)] sm:mt-6 sm:text-[2.5rem] lg:text-[2.9rem]">
               {hero.h1Lead}{" "}
               <em className="accent-underline not-italic text-[var(--portea-teal-dark)]">{hero.h1Accent}</em>
             </h1>
-            <p className="mt-5 max-w-xl text-[16.5px] leading-[1.75] text-[var(--portea-ink-soft)] sm:text-lg">{hero.desc}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <p className="mt-3 max-w-xl text-[15.5px] leading-[1.7] text-[var(--portea-ink-soft)] sm:mt-5 sm:text-lg">{hero.desc}</p>
+            <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
               <a href="#form" className={btnPrimary}>Get a free assessment</a>
               <a href={PHONE_HREF} className={btnSecondary}>Call {PHONE_DISPLAY}</a>
             </div>
           </Reveal>
-          <Reveal>
-            <div className="overflow-hidden rounded-[1.6rem] border border-white bg-white p-2 shadow-[0_30px_60px_-28px_rgba(13,34,34,0.3)] sm:rounded-[1.75rem] sm:p-2.5">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[1.2rem] sm:aspect-[16/9] sm:rounded-[1.35rem]">
+          {/* Photo with the lead form directly under it, so the form is in the
+              first fold. Reversed on phones so the form comes first there. */}
+          <Reveal className="flex w-full flex-col-reverse gap-4 lg:flex-col lg:gap-3">
+            <div className="overflow-hidden rounded-[1.5rem] border border-white bg-white p-2 shadow-[0_24px_50px_-30px_rgba(13,34,34,0.35)]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem] lg:aspect-[16/6]">
                 <Image src={hero.image.src} alt={hero.image.alt} fill sizes="(max-width: 1024px) 92vw, 520px" className="object-cover" priority />
               </div>
+            </div>
+            <div>
+              <NursingLeadForm
+                compact
+                subtitle={form.subtitle}
+                cityPlaceholder={form.cityPlaceholder}
+                source={content.slug}
+              />
             </div>
           </Reveal>
         </div>

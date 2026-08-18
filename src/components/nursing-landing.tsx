@@ -155,7 +155,7 @@ export function NursingLanding() {
 
       {/* HERO */}
       <section className="bg-[var(--portea-cream)]">
-        <div className="mx-auto grid max-w-[1120px] items-center gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:py-12">
+        <div className="mx-auto grid max-w-[1180px] items-start gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-10">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--portea-teal-line)] bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[var(--portea-muted)]">
               India&apos;s largest home healthcare company · <strong className="text-[var(--portea-teal-dark)]">10,000+ clinicians</strong>
@@ -175,9 +175,9 @@ export function NursingLanding() {
           {/* Right column: photo, then the short form directly under it, so the
               form is in the first fold on a laptop. The photo runs a wider crop
               here than elsewhere to buy the form that vertical room. */}
-          <Reveal className="flex w-full flex-col-reverse gap-4 lg:flex-col">
+          <Reveal className="flex w-full flex-col-reverse gap-4 lg:flex-col lg:gap-3">
             <div className="overflow-hidden rounded-[1.5rem] border border-white bg-white p-2 shadow-[0_24px_50px_-30px_rgba(13,34,34,0.35)]">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem] lg:aspect-[16/7]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem] lg:aspect-[16/6]">
                 <Image src="/nursing-hero.png" alt="A Portea caregiver in uniform sitting with a smiling elderly woman at home" fill sizes="(max-width: 1024px) 92vw, 520px" className="object-cover" priority />
               </div>
             </div>
@@ -185,7 +185,7 @@ export function NursingLanding() {
               <NursingLeadForm
                 compact
                 heading="Get a free assessment"
-                subtitle="Share three details. Your health manager will call you back."
+                subtitle="Tell us who needs care. Your health manager will call you back."
               />
             </div>
           </Reveal>

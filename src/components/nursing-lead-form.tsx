@@ -25,8 +25,10 @@ const DURATION_OPTIONS = [
   { value: "Not sure", label: "I don't know" },
 ];
 
-const inputClass =
-  "w-full rounded-lg border border-[var(--portea-line)] bg-white px-3.5 py-3 text-[15px] text-[var(--portea-ink)] outline-none transition focus:border-[var(--portea-teal)] focus:ring-2 focus:ring-[var(--portea-teal)]/15";
+const inputBase =
+  "w-full rounded-lg border border-[var(--portea-line)] bg-white px-3.5 text-[15px] text-[var(--portea-ink)] outline-none transition focus:border-[var(--portea-teal)] focus:ring-2 focus:ring-[var(--portea-teal)]/15";
+const inputClass = `${inputBase} py-3`;
+const inputCompact = `${inputBase} py-2.5`;
 
 const DEFAULT_SUBTITLE =
   "Share a few details. Your health manager will call to understand your parent's needs and recommend the right caregiver.";
@@ -37,9 +39,8 @@ export function NursingLeadForm({
   /** Which nursing page this form sits on. Sent to ops so the dialer agent
       knows what the caller was reading, and used as the GTM form name. */
   source = "main",
-  /** Hero variant: name, phone and city only, tighter, so it fits the first
-      fold beside the headline. The full form lower down keeps the two optional
-      dropdowns, which give the dialer more to work with. */
+  /** Hero variant: same five fields, but tighter spacing and full column width
+      so it sits under the hero photo inside the first fold. */
   compact = false,
   heading = "Get a free assessment",
 }: {
@@ -147,45 +148,43 @@ export function NursingLeadForm({
 
       <div className={compact ? "mt-4 space-y-3" : "mt-6 space-y-4"}>
         <div>
-          <label htmlFor={fid("name")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">Your name</label>
-          <input id={fid("name")} className={inputClass} value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full name" autoComplete="name" />
+          <label htmlFor={fid("name")} className={compact ? "mb-1 block text-[12.5px] font-semibold text-[var(--portea-ink)]" : "mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]"}>Your name</label>
+          <input id={fid("name")} className={compact ? inputCompact : inputClass} value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full name" autoComplete="name" />
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className={compact ? "grid grid-cols-1 gap-2.5 sm:grid-cols-2" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}>
           <div>
-            <label htmlFor={fid("phone")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">Phone number</label>
-            <input id={fid("phone")} className={inputClass} type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))} placeholder="10-digit mobile" />
+            <label htmlFor={fid("phone")} className={compact ? "mb-1 block text-[12.5px] font-semibold text-[var(--portea-ink)]" : "mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]"}>Phone number</label>
+            <input id={fid("phone")} className={compact ? inputCompact : inputClass} type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))} placeholder="10-digit mobile" />
           </div>
           <div>
-            <label htmlFor={fid("city")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">City</label>
-            <input id={fid("city")} className={inputClass} value={city} onChange={(e) => setCity(e.target.value)} placeholder={cityPlaceholder} autoComplete="address-level2" />
+            <label htmlFor={fid("city")} className={compact ? "mb-1 block text-[12.5px] font-semibold text-[var(--portea-ink)]" : "mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]"}>City</label>
+            <input id={fid("city")} className={compact ? inputCompact : inputClass} value={city} onChange={(e) => setCity(e.target.value)} placeholder={cityPlaceholder} autoComplete="address-level2" />
           </div>
         </div>
 
-        {compact ? null : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className={compact ? "grid grid-cols-1 gap-2.5 sm:grid-cols-2" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}>
           <div>
-            <label htmlFor={fid("need")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">
+            <label htmlFor={fid("need")} className={compact ? "mb-1 block text-[12.5px] font-semibold text-[var(--portea-ink)]" : "mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]"}>
               What do you need? <span className="font-normal text-[var(--portea-muted)]">Optional</span>
             </label>
-            <select id={fid("need")} className={inputClass} value={need} onChange={(e) => setNeed(e.target.value)}>
+            <select id={fid("need")} className={compact ? inputCompact : inputClass} value={need} onChange={(e) => setNeed(e.target.value)}>
               {NEED_OPTIONS.map((o) => (
                 <option key={o.label} value={o.value}>{o.label}</option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor={fid("duration")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">
+            <label htmlFor={fid("duration")} className={compact ? "mb-1 block text-[12.5px] font-semibold text-[var(--portea-ink)]" : "mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]"}>
               For how long? <span className="font-normal text-[var(--portea-muted)]">Optional</span>
             </label>
-            <select id={fid("duration")} className={inputClass} value={duration} onChange={(e) => setDuration(e.target.value)}>
+            <select id={fid("duration")} className={compact ? inputCompact : inputClass} value={duration} onChange={(e) => setDuration(e.target.value)}>
               {DURATION_OPTIONS.map((o) => (
                 <option key={o.label} value={o.value}>{o.label}</option>
               ))}
             </select>
           </div>
         </div>
-        )}
       </div>
 
       {error ? (
