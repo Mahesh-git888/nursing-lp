@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { isValidIndianMobile, sanitizePhoneInput } from "@/lib/phone";
 import { pushDataLayerEvent } from "@/lib/gtm";
@@ -37,11 +37,22 @@ export function NursingLeadForm({
   /** Which nursing page this form sits on. Sent to ops so the dialer agent
       knows what the caller was reading, and used as the GTM form name. */
   source = "main",
+  /** Hero variant: name, phone and city only, tighter, so it fits the first
+      fold beside the headline. The full form lower down keeps the two optional
+      dropdowns, which give the dialer more to work with. */
+  compact = false,
+  heading = "Get a free assessment",
 }: {
   subtitle?: string;
   cityPlaceholder?: string;
   source?: string;
+  compact?: boolean;
+  heading?: string;
 } = {}) {
+  // Unique per instance, so the hero form and the form lower down do not share
+  // element ids and break their label associations.
+  const uid = useId();
+  const fid = (name: string) => `${uid}-${name}`;
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
@@ -100,7 +111,7 @@ export function NursingLeadForm({
 
   if (status === "done") {
     return (
-      <div className="mx-auto max-w-[520px] rounded-2xl border border-[var(--portea-line)] bg-white p-10 text-center shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
+      <div className={compact ? "w-full rounded-2xl border border-[var(--portea-teal-line)] bg-white p-6 text-center shadow-[0_14px_38px_-24px_rgba(13,34,34,0.5)]" : "mx-auto max-w-[520px] rounded-2xl border border-[var(--portea-line)] bg-white p-10 text-center shadow-[0_4px_24px_rgba(0,0,0,0.06)]"}>
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--portea-teal-soft)] text-[var(--portea-teal-dark)]">
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12l4.5 4.5L19 7" />
@@ -121,69 +132,79 @@ export function NursingLeadForm({
       onSubmit={handleSubmit}
       onFocus={onFirstFocus}
       noValidate
-      className="mx-auto max-w-[520px] rounded-2xl border border-[var(--portea-line)] bg-white p-8 shadow-[0_4px_24px_rgba(0,0,0,0.06)] sm:p-10"
+      className={
+        compact
+          ? "w-full rounded-2xl border border-[var(--portea-teal-line)] bg-white p-5 shadow-[0_14px_38px_-24px_rgba(13,34,34,0.5)] sm:p-6"
+          : "mx-auto max-w-[520px] rounded-2xl border border-[var(--portea-line)] bg-white p-8 shadow-[0_4px_24px_rgba(0,0,0,0.06)] sm:p-10"
+      }
     >
-      <h2 className="text-center text-2xl font-extrabold text-[var(--portea-ink)]">Get a free assessment</h2>
-      <p className="mx-auto mt-1.5 max-w-md text-center text-sm leading-6 text-[var(--portea-ink-soft)]">{subtitle}</p>
+      <h2 className={compact ? "text-[1.15rem] text-[var(--portea-ink)]" : "text-center text-2xl font-extrabold text-[var(--portea-ink)]"}>
+        {heading}
+      </h2>
+      <p className={compact ? "mt-1 text-[13px] leading-5 text-[var(--portea-ink-soft)]" : "mx-auto mt-1.5 max-w-md text-center text-sm leading-6 text-[var(--portea-ink-soft)]"}>
+        {subtitle}
+      </p>
 
-      <div className="mt-6 space-y-4">
+      <div className={compact ? "mt-4 space-y-3" : "mt-6 space-y-4"}>
         <div>
-          <label htmlFor="nl-name" className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">Your name</label>
-          <input id="nl-name" className={inputClass} value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full name" autoComplete="name" />
+          <label htmlFor={fid("name")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">Your name</label>
+          <input id={fid("name")} className={inputClass} value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full name" autoComplete="name" />
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="nl-phone" className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">Phone number</label>
-            <input id="nl-phone" className={inputClass} type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))} placeholder="10-digit mobile" />
+            <label htmlFor={fid("phone")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">Phone number</label>
+            <input id={fid("phone")} className={inputClass} type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))} placeholder="10-digit mobile" />
           </div>
           <div>
-            <label htmlFor="nl-city" className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">City</label>
-            <input id="nl-city" className={inputClass} value={city} onChange={(e) => setCity(e.target.value)} placeholder={cityPlaceholder} autoComplete="address-level2" />
+            <label htmlFor={fid("city")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">City</label>
+            <input id={fid("city")} className={inputClass} value={city} onChange={(e) => setCity(e.target.value)} placeholder={cityPlaceholder} autoComplete="address-level2" />
           </div>
         </div>
 
+        {compact ? null : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="nl-need" className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">
+            <label htmlFor={fid("need")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">
               What do you need? <span className="font-normal text-[var(--portea-muted)]">Optional</span>
             </label>
-            <select id="nl-need" className={inputClass} value={need} onChange={(e) => setNeed(e.target.value)}>
+            <select id={fid("need")} className={inputClass} value={need} onChange={(e) => setNeed(e.target.value)}>
               {NEED_OPTIONS.map((o) => (
                 <option key={o.label} value={o.value}>{o.label}</option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor="nl-duration" className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">
+            <label htmlFor={fid("duration")} className="mb-1.5 block text-[13px] font-semibold text-[var(--portea-ink)]">
               For how long? <span className="font-normal text-[var(--portea-muted)]">Optional</span>
             </label>
-            <select id="nl-duration" className={inputClass} value={duration} onChange={(e) => setDuration(e.target.value)}>
+            <select id={fid("duration")} className={inputClass} value={duration} onChange={(e) => setDuration(e.target.value)}>
               {DURATION_OPTIONS.map((o) => (
                 <option key={o.label} value={o.value}>{o.label}</option>
               ))}
             </select>
           </div>
         </div>
+        )}
       </div>
 
       {error ? (
         <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">{error}</p>
       ) : null}
 
-      <p className="mt-5 text-xs leading-5 text-[var(--portea-muted)]">
+      <p className={compact ? "mt-3 text-[11px] leading-4 text-[var(--portea-muted)]" : "mt-5 text-xs leading-5 text-[var(--portea-muted)]"}>
         By continuing, I agree that Portea may call me about home care on the number I shared.
       </p>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn btn-primary mt-4 w-full px-5 py-4 text-base disabled:cursor-not-allowed disabled:opacity-60"
+        className={`btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 ${compact ? "mt-3 px-5 py-3 text-[15px]" : "mt-4 px-5 py-4 text-base"}`}
       >
         {status === "submitting" ? "Sending..." : "Get a free assessment"}
       </button>
 
-      <p className="mt-4 text-center text-[13px] text-[var(--portea-muted)]">
+      <p className={compact ? "mt-2.5 text-center text-[12.5px] text-[var(--portea-muted)]" : "mt-4 text-center text-[13px] text-[var(--portea-muted)]"}>
         Or <a href={PHONE_HREF} className="font-semibold text-[var(--portea-teal-dark)]">call {PHONE_DISPLAY}</a>
       </p>
     </form>
