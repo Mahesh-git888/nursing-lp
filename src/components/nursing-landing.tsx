@@ -155,8 +155,8 @@ export function NursingLanding() {
 
       {/* HERO */}
       <section className="bg-[var(--portea-cream)]">
-        <div className="mx-auto grid max-w-[1180px] items-start gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-10">
-          <Reveal>
+        <div className="mx-auto grid max-w-[1180px] items-start gap-8 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.02fr_0.98fr] lg:grid-rows-[auto_auto] lg:gap-x-12 lg:gap-y-7 lg:py-10">
+          <Reveal className="lg:col-start-1 lg:row-start-1">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--portea-teal-line)] bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[var(--portea-muted)]">
               India&apos;s largest home healthcare company · <strong className="text-[var(--portea-teal-dark)]">10,000+ clinicians</strong>
             </span>
@@ -175,7 +175,7 @@ export function NursingLanding() {
           {/* Right column: photo, then the short form directly under it, so the
               form is in the first fold on a laptop. The photo runs a wider crop
               here than elsewhere to buy the form that vertical room. */}
-          <Reveal className="flex w-full flex-col-reverse gap-4 lg:flex-col lg:gap-3">
+          <Reveal className="flex w-full flex-col-reverse gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:flex-col lg:gap-3">
             <div className="overflow-hidden rounded-[1.5rem] border border-white bg-white p-2 shadow-[0_24px_50px_-30px_rgba(13,34,34,0.35)]">
               <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem] lg:aspect-[16/6]">
                 <Image src="/nursing-hero.png" alt="A Portea caregiver in uniform sitting with a smiling elderly woman at home" fill sizes="(max-width: 1024px) 92vw, 520px" className="object-cover" priority />
@@ -189,19 +189,20 @@ export function NursingLanding() {
               />
             </div>
           </Reveal>
-        </div>
 
-        {/* Trust badges get the full page width so all four sit on one line at
-            desktop instead of wrapping inside the narrow hero column. */}
-        <div className="mx-auto max-w-[1120px] px-5 pb-12 sm:px-6 sm:pb-14 lg:pb-16">
-          <Reveal>
-            <div className="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-[var(--portea-teal-line)] pt-8 lg:grid-cols-4">
+          {/* Third grid child so the DOM order is text, form, badges. On phones
+              that puts the form before the badges; at lg the explicit placement
+              pins the badges under the CTAs in the left column. */}
+          <Reveal className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div
+              className="grid grid-cols-1 gap-x-5 gap-y-3.5 border-t border-[var(--portea-teal-line)] pt-6 sm:grid-cols-2"
+            >
               {BADGES.map((b) => (
                 <div key={b.label} className="group flex items-center gap-3 text-[14.5px] font-medium text-[var(--portea-ink-soft)]">
                   <span className="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--portea-teal-line)] bg-white text-[var(--portea-teal)]">
                     <b.icon className="h-6 w-6" />
                   </span>
-                  <span className="lg:whitespace-nowrap">{b.label}</span>
+                  <span>{b.label}</span>
                 </div>
               ))}
             </div>
