@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Fraunces, Poppins } from "next/font/google";
 
 import { Attribution } from "@/components/attribution";
+import { GTM_ID } from "@/lib/gtm";
 import { SITE_URL } from "@/lib/seo";
 
 import "./globals.css";
@@ -89,6 +90,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationLd) }}
         />
+
+        {/* GTM container, the same role as the "Google Tag Manager" domain
+            script on the Unbounce pages. Inert until NEXT_PUBLIC_GTM_ID is set.
+            The shim below already created window.dataLayer, so anything pushed
+            before the container loads is still picked up. */}
+        {GTM_ID ? (
+          <>
+            <Script id="gtm-container" strategy="afterInteractive">
+              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+            </Script>
+            <noscript>
+              <iframe
+                src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+                height="0"
+                width="0"
+                style={{ display: "none", visibility: "hidden" }}
+                title="Google Tag Manager"
+              />
+            </noscript>
+          </>
+        ) : null}
 
         {ADS_ID ? (
           <>

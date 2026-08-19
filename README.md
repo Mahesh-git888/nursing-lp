@@ -73,7 +73,7 @@ Do the webhook switch above at the same time.
 | `NEXT_PUBLIC_SITE_URL` | `https://caregiver.portea.com` | Canonicals, sitemap, schema. Override per environment. |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | `AW-782847739` (set in Vercel) | Google Ads account. Loads gtag.js. |
 | `NEXT_PUBLIC_GOOGLE_ADS_LABEL` | **unset, blocks conversions** | Conversion action label. Nothing is recorded until this is set. |
-| `NEXT_PUBLIC_GTM_ID` | unset | Read by `lib/gtm.ts` but **no container snippet is rendered yet**. Setting it alone does nothing. Portea's Unbounce container is `GTM-NFXTBK` if we ever install one here. |
+| `NEXT_PUBLIC_GTM_ID` | unset | GTM container. Renders the container script and `<noscript>` iframe when set. Portea's Unbounce container is `GTM-NFXTBK`. |
 | `SALES_SERVICE_NURSING` | `12 Hr Nursing - Classic` | Ops service string. |
 | `SALES_PAGE_UUID_NURSING` | `nursing-portea-com-lp` | Required non-empty by the webhook. |
 | `SALES_BRAND_ID` | `1` | |
@@ -143,6 +143,23 @@ landing page.
 `/thank-you` is `noindex, nofollow` and is deliberately kept out of
 `sitemap.ts`. An indexed confirmation page could be visited directly and fire a
 conversion off the back of organic traffic.
+
+### Who fires the conversion: us or GTM
+
+Only one of them, or conversions double count.
+
+Hiveminds asked for the Unbounce pattern: the GTM container as a domain script,
+plus the conversion on the thank-you page. Both halves exist here now. The
+container loads when `NEXT_PUBLIC_GTM_ID` is set, and `/thank-you` is the
+equivalent of their conversion variant script.
+
+**Recommended split:** leave `NEXT_PUBLIC_GOOGLE_ADS_LABEL` unset so this
+codebase fires nothing, and let Hiveminds own the Ads conversion inside GTM.
+They can trigger on a `/thank-you` pageview, or on the `generate_lead` dataLayer
+event this site pushes there, which also carries `nursing_page`.
+
+If instead they want the conversion fired from the page, set the label here and
+make sure there is **no** Ads conversion tag in the container for this domain.
 
 ### To finish the setup
 
