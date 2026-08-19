@@ -92,13 +92,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         {ADS_ID ? (
           <>
+            {/* The gtag shim is a raw <script>, not next/script, so it runs
+                during HTML parse. next/script's afterInteractive would define
+                window.gtag only after hydration, and /thank-you fires its
+                conversion in an effect that runs before that, so the call was
+                being dropped. gtag.js still loads afterInteractive and drains
+                whatever the shim queued on dataLayer. */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ADS_ID}');`,
+              }}
+            />
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`}
               strategy="afterInteractive"
             />
-            <Script id="google-ads" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ADS_ID}');`}
-            </Script>
           </>
         ) : null}
       </body>

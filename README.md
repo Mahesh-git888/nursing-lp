@@ -71,8 +71,9 @@ Do the webhook switch above at the same time.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://caregiver.portea.com` | Canonicals, sitemap, schema. Override per environment. |
-| `NEXT_PUBLIC_GOOGLE_ADS_ID` | unset | Google Ads conversion tag. No tag loads until this is set. |
-| `NEXT_PUBLIC_GTM_ID` | unset | GTM container. No container loads until this is set. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | `AW-782847739` (set in Vercel) | Google Ads account. Loads gtag.js. |
+| `NEXT_PUBLIC_GOOGLE_ADS_LABEL` | **unset, blocks conversions** | Conversion action label. Nothing is recorded until this is set. |
+| `NEXT_PUBLIC_GTM_ID` | unset | Read by `lib/gtm.ts` but **no container snippet is rendered yet**. Setting it alone does nothing. Portea's Unbounce container is `GTM-NFXTBK` if we ever install one here. |
 | `SALES_SERVICE_NURSING` | `12 Hr Nursing - Classic` | Ops service string. |
 | `SALES_PAGE_UUID_NURSING` | `nursing-portea-com-lp` | Required non-empty by the webhook. |
 | `SALES_BRAND_ID` | `1` | |
@@ -113,6 +114,56 @@ Each page passes a `source` so the ops comment reads
 `Nursing LP (dementia) lead. Need: X. Duration: Y.`. `source` is allowlisted in
 `SOURCE_LABELS` in the route, so nothing arbitrary from a browser reaches the
 comments field.
+
+---
+
+## Conversion tracking
+
+A successful submit redirects to **`/thank-you`**, and the Google Ads conversion
+fires there. The Unbounce pages work the same way, firing from a snippet on a
+separate thank-you page.
+
+This matters: the form used to show an inline success state on the same URL, so
+there was no page for a page-load conversion to sit on. Putting it on its own
+URL gives Hiveminds a stable target and means a conversion can only be recorded
+after the lead actually reached ops. A failed or invalid submit never gets there.
+
+### What fires, and where
+
+| Page | Event | Payload |
+| --- | --- | --- |
+| any landing page | `form_start` | `form_name: nursing_lp`, `nursing_page` |
+| `/thank-you` | `generate_lead` | `form_name: nursing_lp`, `nursing_page` |
+| `/thank-you` | Ads `conversion` | `send_to: <ADS_ID>/<ADS_LABEL>` |
+
+`nursing_page` is `main`, `elder-care`, `dementia` or `post-discharge`, carried
+through the redirect as `/thank-you?from=<page>`, so performance can be split by
+landing page.
+
+`/thank-you` is `noindex, nofollow` and is deliberately kept out of
+`sitemap.ts`. An indexed confirmation page could be visited directly and fire a
+conversion off the back of organic traffic.
+
+### To finish the setup
+
+Only one value is missing: **the conversion action label**. Set
+`NEXT_PUBLIC_GOOGLE_ADS_LABEL` in Vercel and redeploy.
+
+The label from the Unbounce page is `t8_iC0uk4IsBEPuz9P0C`. **Do not reuse it
+without asking.** It belongs to that page's conversion action, and firing this
+funnel into it would mix the two campaigns' numbers together. Hiveminds should
+create a conversion action for this site and give us its label.
+
+`NEXT_PUBLIC_*` values are inlined at build time, so any change needs a
+redeploy, not just an env update.
+
+### The gtag shim
+
+`layout.tsx` defines `window.gtag` in a raw `<script>` rather than
+`next/script`, so it exists during HTML parse. With `afterInteractive` the shim
+ran after hydration, which is after the effect on `/thank-you`, and the
+conversion call was silently dropped. `gtag.js` itself still loads
+`afterInteractive` and drains whatever was queued on `dataLayer`.
 
 ---
 

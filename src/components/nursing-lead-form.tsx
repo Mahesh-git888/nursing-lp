@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { isValidIndianMobile, sanitizePhoneInput } from "@/lib/phone";
 import { pushDataLayerEvent } from "@/lib/gtm";
@@ -52,6 +53,7 @@ export function NursingLeadForm({
 } = {}) {
   // Unique per instance, so the hero form and the form lower down do not share
   // element ids and break their label associations.
+  const router = useRouter();
   const uid = useId();
   const fid = (name: string) => `${uid}-${name}`;
   const [fullName, setFullName] = useState("");
@@ -102,8 +104,15 @@ export function NursingLeadForm({
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error || "Something went wrong. Please call us instead.");
       }
-      pushDataLayerEvent("generate_lead", { form_name: "nursing_lp", nursing_page: source });
+      // The lead reached ops. Hand off to /thank-you, which fires the Google
+      // Ads conversion. Keeping the conversion on its own URL gives Hiveminds a
+      // stable page to trigger on, and means a failed submit can never record
+      // one. `from` carries which page converted.
+      //
+      // The inline confirmation is still set, so a slow or blocked navigation
+      // leaves the visitor with a clear result rather than a stuck button.
       setStatus("done");
+      router.push(`/thank-you?from=${encodeURIComponent(source)}`);
     } catch (err) {
       setStatus("idle");
       setError(err instanceof Error ? err.message : "Please try again or call us.");
