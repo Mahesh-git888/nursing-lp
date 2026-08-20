@@ -9,14 +9,19 @@ are separate properties.
 
 ---
 
-## Status
+## Status: live
 
-- Built and deployed. Live at the URL below, behind Vercel's login.
-- **The lead form works.** `SALES_WEBHOOK_URL` is set and pointing at **stage**.
-- **Not on caregiver.portea.com yet.** The domain still needs attaching.
+**https://caregiver.portea.com** is live and public. Four landing pages plus a
+thank you page, all serving 200.
 
-Vercel project: `akshita-ganeshs-projects/nursing-lp`
-Current URL: https://nursing-6llzw12js-akshita-ganeshs-projects.vercel.app
+- **Production posts to live ops.** `SALES_WEBHOOK_URL` is
+  `https://ops.portea.com/webservice/ubWebhook` and `loadToDialer` is `1`, so a
+  submission on the live site creates a real lead and the dialer may call that
+  number. Do not use it for casual testing. Test locally against stage.
+- **The Ads conversion is fired by GTM**, not by this codebase.
+- Repo: https://github.com/Mahesh-git888/nursing-lp (private), branch `main`
+- Vercel project: `akshita-ganeshs-projects/nursing-lp`
+- Deploy: `npx vercel --prod --yes --scope akshita-ganeshs-projects`
 
 ---
 
@@ -120,8 +125,8 @@ comments field.
 ## Conversion tracking
 
 A successful submit redirects to **`/thank-you`**, and the Google Ads conversion
-fires there. The Unbounce pages work the same way, firing from a snippet on a
-separate thank-you page.
+fires there **from GTM**. The Unbounce pages work the same way, firing from a
+snippet on a separate thank you page rather than on the button click.
 
 This matters: the form used to show an inline success state on the same URL, so
 there was no page for a page-load conversion to sit on. Putting it on its own
@@ -134,7 +139,7 @@ after the lead actually reached ops. A failed or invalid submit never gets there
 | --- | --- | --- |
 | any landing page | `form_start` | `form_name: nursing_lp`, `nursing_page` |
 | `/thank-you` | `generate_lead` | `form_name: nursing_lp`, `nursing_page` |
-| `/thank-you` | Ads `conversion` | `send_to: <ADS_ID>/<ADS_LABEL>` |
+| `/thank-you` | Ads `conversion` | fired by **GTM**, not by this codebase |
 
 `nursing_page` is `main`, `elder-care`, `dementia` or `post-discharge`, carried
 through the redirect as `/thank-you?from=<page>`, so performance can be split by
@@ -176,6 +181,15 @@ Either works, both verified live on `/thank-you`:
 
 `generate_lead` is pushed before `gtm.js` finishes loading. That is fine, since
 GTM replays whatever is already on `dataLayer` when it initialises.
+
+### Still pending
+
+Hiveminds have to add the conversion tag inside GTM. That needs edit access to
+container `GTM-NFXT8K`, which is Portea's, so Rama or Loka may need to grant it.
+Nothing is needed in this codebase.
+
+Once their tag is in, submit a test lead **with your own number** and confirm the
+conversion registers in Google Ads.
 
 ### The gtag shim
 
