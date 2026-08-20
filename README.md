@@ -71,9 +71,9 @@ Do the webhook switch above at the same time.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://caregiver.portea.com` | Canonicals, sitemap, schema. Override per environment. |
-| `NEXT_PUBLIC_GOOGLE_ADS_ID` | `AW-782847739` (set in Vercel) | Google Ads account. Loads gtag.js. |
-| `NEXT_PUBLIC_GOOGLE_ADS_LABEL` | **unset, blocks conversions** | Conversion action label. Nothing is recorded until this is set. |
-| `NEXT_PUBLIC_GTM_ID` | unset | GTM container. Renders the container script and `<noscript>` iframe when set. Portea's Unbounce container is `GTM-NFXTBK`. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | **unset on purpose** | Only needed if we ever fire the conversion ourselves. GTM owns it today. |
+| `NEXT_PUBLIC_GOOGLE_ADS_LABEL` | **unset on purpose** | Setting this would double count, because GTM already fires the conversion. |
+| `NEXT_PUBLIC_GTM_ID` | `GTM-NFXT8K` (set in Vercel) | GTM container. Renders the container script and `<noscript>` iframe. |
 | `SALES_SERVICE_NURSING` | `12 Hr Nursing - Classic` | Ops service string. |
 | `SALES_PAGE_UUID_NURSING` | `nursing-portea-com-lp` | Required non-empty by the webhook. |
 | `SALES_BRAND_ID` | `1` | |
@@ -144,35 +144,38 @@ landing page.
 `sitemap.ts`. An indexed confirmation page could be visited directly and fire a
 conversion off the back of organic traffic.
 
-### Who fires the conversion: us or GTM
+### Who fires the conversion: GTM
 
-Only one of them, or conversions double count.
+**GTM owns it.** Hiveminds created the conversion action and configure the tag
+inside the container. This codebase fires no Ads conversion at all, and
+`NEXT_PUBLIC_GOOGLE_ADS_ID` and `NEXT_PUBLIC_GOOGLE_ADS_LABEL` are deliberately
+left unset. Setting either would double count every lead.
 
-Hiveminds asked for the Unbounce pattern: the GTM container as a domain script,
-plus the conversion on the thank-you page. Both halves exist here now. The
-container loads when `NEXT_PUBLIC_GTM_ID` is set, and `/thank-you` is the
-equivalent of their conversion variant script.
+Values from Hiveminds, for reference:
 
-**Recommended split:** leave `NEXT_PUBLIC_GOOGLE_ADS_LABEL` unset so this
-codebase fires nothing, and let Hiveminds own the Ads conversion inside GTM.
-They can trigger on a `/thank-you` pageview, or on the `generate_lead` dataLayer
-event this site pushes there, which also carries `nursing_page`.
+| Value | |
+| --- | --- |
+| GTM container | `GTM-NFXT8K` |
+| Google Ads account | `AW-977307455` |
+| Conversion label | `EknwCLuf3OQcEL-OgtID` |
 
-If instead they want the conversion fired from the page, set the label here and
-make sure there is **no** Ads conversion tag in the container for this domain.
+Note the account is **not** the `AW-782847739` used by the Unbounce pages. It
+was worth confirming: a wrong account fails silently, recording nothing.
 
-### To finish the setup
+The code still supports firing it from the page if that is ever wanted. Set both
+Ads variables and remove the conversion tag from the container for this domain.
 
-Only one value is missing: **the conversion action label**. Set
-`NEXT_PUBLIC_GOOGLE_ADS_LABEL` in Vercel and redeploy.
+### What GTM can trigger on
 
-The label from the Unbounce page is `t8_iC0uk4IsBEPuz9P0C`. **Do not reuse it
-without asking.** It belongs to that page's conversion action, and firing this
-funnel into it would mix the two campaigns' numbers together. Hiveminds should
-create a conversion action for this site and give us its label.
+Either works, both verified live on `/thank-you`:
 
-`NEXT_PUBLIC_*` values are inlined at build time, so any change needs a
-redeploy, not just an env update.
+- **Page View** where Page Path equals `/thank-you`. Simplest and most robust.
+- **Custom Event** named `generate_lead`. Also carries `nursing_page`
+  (`main`, `elder-care`, `dementia`, `post-discharge`), so conversions can be
+  split by landing page.
+
+`generate_lead` is pushed before `gtm.js` finishes loading. That is fine, since
+GTM replays whatever is already on `dataLayer` when it initialises.
 
 ### The gtag shim
 
